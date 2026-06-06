@@ -1,0 +1,50 @@
+# --- Środowiska Wirtualne ---
+.venv/
+streamlit_app/.venv/
+env/
+venv/
+ENV/
+
+# --- Śmieci Systemowe ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# --- Cache i pliki tymczasowe ---
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+scratch/
+
+# --- Dane Medyczne (Zbiór BreaKHis) ---
+# Ignorujemy całe foldery z ciężkimi zdjęciami
+data/raw/
+data/processed_100x/test/
+data/processed_100x/train/
+data/processed_100x/val/
+# Ale chcemy zachować pliki CSV i JSON z podziałem (manifesty) oraz konfiguracją!
+!data/processed_100x/*.csv
+!data/processed_100x/*.json
+
+# --- Pliki Wyjściowe i Modele ---
+# Ignorujemy wagi modeli (*.pt, *.pth) aby nie zablokować repozytorium...
+*.pt
+*.pth
+# ...ALE robimy wyjątek dla najlepszego modelu, by aplikacja Streamlit działała Out-of-The-Box!
+!runs/final_100x/final_optuna_model.pt
+# Ignorujemy całe bazy optuny (jeśli zostały zapisane jako .db)
+*.db
+*.sqlite
+
+# Z folderu runs chcemy zachować wykresy (.png), metryki (.json) i historie (.csv) z eksperymentów,
+# ale ignorujemy wszystko inne w runs, co jest ciężkie.
+runs/**/*.pt
+runs/**/*.pth
+breakhis
+.github
+data
+runs
+streamlit_app/.venv
